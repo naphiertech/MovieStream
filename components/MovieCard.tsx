@@ -133,7 +133,7 @@ export const MovieCard = memo(function MovieCard({
     >
       {/* Thumbnail Container */}
       <div
-        className={`relative w-full overflow-hidden bg-zinc-900 rounded-xl mb-2.5 border border-white/[0.07] shadow-lg md:transition-transform md:duration-300 card-hover-glow md:group-hover:scale-[1.02] md:group-hover:border-sage-500/40 ${
+        className={`relative w-full overflow-hidden bg-zinc-900 rounded-xl mb-2.5 border border-white/[0.07] shadow-lg md:transition-[transform,border-color] md:duration-200 md:ease-[var(--ease-out-ui)] card-hover-glow md:group-hover:scale-[1.02] md:group-active:scale-[0.98] md:group-hover:border-sage-500/40 ${
           isLandscape ? 'aspect-[16/9]' : 'aspect-[2/3]'
         }`}
       >
@@ -141,7 +141,7 @@ export const MovieCard = memo(function MovieCard({
           src={imageSrc}
           alt={movie.title}
           fill
-          className={`object-cover md:transition-opacity md:duration-300 ${
+          className={`object-cover md:transition-opacity md:duration-200 ${
             isTrailerPlaying
               ? 'opacity-0'
               : 'opacity-95 md:group-hover:opacity-100'
@@ -193,13 +193,13 @@ export const MovieCard = memo(function MovieCard({
 
         {/* Restrained Desktop Hover Scrim & Play Indicator */}
         {!isTrailerPlaying && (
-          <div className="hidden md:flex absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center z-10 pointer-events-none">
+          <div className="hidden md:flex absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-[var(--ease-out-ui)] items-center justify-center z-10 pointer-events-none">
             {isLoadingTrailer ? (
               <div className="w-10 h-10 rounded-full bg-black/80 border border-white/15 flex items-center justify-center text-sage-400 shadow-xl">
                 <Loader2 size={17} className="animate-spin text-sage-400" />
               </div>
             ) : (
-              <div className="w-10 h-10 rounded-full bg-black/75 border border-white/20 flex items-center justify-center text-white group-hover:bg-sage-600 group-hover:border-sage-500 scale-95 group-hover:scale-100 transition-all duration-200 shadow-xl">
+              <div className="w-10 h-10 rounded-full bg-black/75 border border-white/20 flex items-center justify-center text-white group-hover:bg-sage-600 group-hover:border-sage-500 scale-95 group-hover:scale-100 transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out-ui)] shadow-xl">
                 <Play size={15} fill="white" className="ml-0.5 text-white" />
               </div>
             )}

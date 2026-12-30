@@ -76,7 +76,7 @@ export function CinematicBackground({
               initial={{ opacity: 0 }}
               animate={{ opacity: isReady ? 1 : 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.5, ease: 'easeOut' }}
+              transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
               className="absolute inset-0 z-0"
             >
               {/* 
@@ -134,14 +134,14 @@ export function CinematicBackground({
           />
         </div>
       ) : (
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {(!videoKey || !isReady) && (
             <motion.div
               key={`fallback-${id}`}
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ opacity: { duration: 0.8, ease: 'easeOut' } }}
+              transition={{ opacity: { duration: 0.35, ease: [0.23, 1, 0.32, 1] } }}
               className="absolute inset-0 z-0"
             >
               <Image

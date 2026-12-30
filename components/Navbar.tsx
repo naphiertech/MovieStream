@@ -154,7 +154,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-[padding,background-color] duration-200 ease-[var(--ease-out-ui)] ${
           isScrolled
             ? 'bg-gradient-to-b from-black/90 via-black/60 to-transparent py-3'
             : 'bg-gradient-to-b from-black/70 via-black/25 to-transparent py-4 md:py-5'
@@ -174,16 +174,16 @@ export function Navbar() {
                   }
                 }}
                 aria-label="Go back"
-                className="group flex items-center justify-center w-8 h-8 md:w-9 md:h-9 bg-[#18181b]/85 backdrop-blur-xl border border-white/[0.08] hover:border-white/20 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer active:scale-95 shadow-md"
+                className="group flex items-center justify-center w-8 h-8 md:w-9 md:h-9 bg-[#18181b]/85 backdrop-blur-xl border border-white/[0.08] hover:border-white/20 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.06] transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] cursor-pointer active:scale-[0.95] shadow-md"
               >
-                <ArrowLeft size={16} className="md:group-hover:-translate-x-0.5 md:transition-transform" />
+                <ArrowLeft size={16} className="md:group-hover:-translate-x-0.5 md:transition-transform md:duration-150 md:ease-[var(--ease-out-ui)]" />
               </button>
             )}
 
             <Link
               href="/"
               aria-label="MovieStream Home"
-              className="group relative flex items-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+              className="group relative flex items-center cursor-pointer transition-transform duration-150 ease-[var(--ease-out-ui)] hover:scale-105 active:scale-[0.96]"
             >
               <svg
                 viewBox="0 0 40 40"
@@ -239,7 +239,7 @@ export function Navbar() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[9px] text-[13px] transition-all duration-200 cursor-pointer ${
+                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[9px] text-[13px] transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] cursor-pointer ${
                       isActive
                         ? 'bg-white/[0.14] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                         : 'text-white/65 hover:text-white hover:bg-white/[0.06] font-medium'
@@ -264,7 +264,7 @@ export function Navbar() {
               {isSearchOpen ? (
                 <form
                   onSubmit={handleSearch}
-                  className="flex items-center bg-white/[0.08] border border-white/[0.12] focus-within:border-sage-400/50 rounded-[9px] px-2.5 py-1 transition-all duration-200"
+                  className="flex items-center bg-white/[0.08] border border-white/[0.12] focus-within:border-sage-400/50 rounded-[9px] px-2.5 py-1 transition-colors duration-150"
                 >
                   <button
                     type="submit"
@@ -321,7 +321,7 @@ export function Navbar() {
 
             {/* Search Autocomplete Dropdown */}
             {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute top-full mt-2.5 right-0 w-[300px] sm:w-[360px] lg:w-[400px] bg-[#121214]/95 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)] z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute top-full mt-2.5 right-0 w-[300px] sm:w-[360px] lg:w-[400px] bg-[#121214]/95 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)] z-50 popover-enter">
                 <div className="p-2">
                   {suggestions.map((item) => (
                     <Link
@@ -333,7 +333,7 @@ export function Navbar() {
                         setShowSuggestions(false);
                         setIsSearchOpen(false);
                       }}
-                      className="w-full flex items-center gap-3.5 p-2 hover:bg-white/[0.06] rounded-xl transition-all group text-left cursor-pointer"
+                      className="w-full flex items-center gap-3.5 p-2 hover:bg-white/[0.06] rounded-xl transition-colors duration-150 group text-left cursor-pointer"
                     >
                       <div className="relative w-11 h-15 flex-shrink-0 overflow-hidden rounded-lg bg-white/5">
                         {item.posterUrl ? (
@@ -341,7 +341,7 @@ export function Navbar() {
                             src={item.posterUrl}
                             alt={item.title}
                             fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="object-cover group-hover:scale-105 transition-transform duration-200 ease-[var(--ease-out-ui)]"
                             sizes="44px"
                           />
                         ) : (
@@ -382,7 +382,7 @@ export function Navbar() {
       </header>
 
       {showComingSoon && (
-        <div className="fixed bottom-10 right-6 md:right-14 z-[100] px-6 py-4 bg-[#0a0a0a]/95 border border-sage-600/30 rounded-2xl flex items-center gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_20px_rgba(132,169,140,0.2)] animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-10 right-6 md:right-14 z-[100] px-6 py-4 bg-[#0a0a0a]/95 border border-sage-600/30 rounded-2xl flex items-center gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_20px_rgba(132,169,140,0.2)] toast-enter">
           <div className="w-10 h-10 rounded-full bg-sage-600/10 flex items-center justify-center text-sage-400">
             <Sparkles size={20} />
           </div>

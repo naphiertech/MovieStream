@@ -24,7 +24,6 @@ export function MobileNav() {
             <Link 
               key={item.label} 
               href={item.href} 
-              prefetch={false}
               className="relative flex flex-col items-center justify-center w-full h-full group"
             >
               <div className={isActive ? 'text-sage-400' : 'text-white/40'}>

@@ -122,14 +122,14 @@ export function HeroSection({ movies }: HeroSectionProps) {
       onTouchEnd={handleTouchEnd}
     >
       {/* ── Ambient Light Backdrop Layer (Bleeds downward behind upper catalog rows) ── */}
-      <AnimatePresence initial={false} mode="wait">
+      <AnimatePresence initial={false}>
         <motion.div
           key={`ambient-${currentMovie.id}`}
           initial={isMobile ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={isMobile ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: isMobile ? 0 : 0.85, ease: 'easeInOut' }}
-          className="absolute inset-x-0 top-0 -bottom-[420px] md:-bottom-[560px] pointer-events-none z-0 overflow-hidden"
+          transition={{ duration: isMobile ? 0 : 0.35, ease: [0.23, 1, 0.32, 1] }}
+          className="absolute inset-x-0 top-0 -bottom-[420px] md:-bottom-[560px] pointer-events-none z-0 overflow-hidden will-change-[opacity]"
           style={{
             maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 100%)',
             WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 100%)',
@@ -139,8 +139,8 @@ export function HeroSection({ movies }: HeroSectionProps) {
             src={currentMovie.bannerUrl || currentMovie.posterUrl || PLACEHOLDERS.BANNER}
             alt=""
             fill
-            sizes="100vw"
-            className="object-cover object-center scale-125 blur-[90px] saturate-[1.8] opacity-55 md:opacity-65"
+            sizes="25vw"
+            className="object-cover object-center scale-110 blur-3xl saturate-[1.6] opacity-50 md:opacity-60"
             referrerPolicy="no-referrer"
             unoptimized={!currentMovie.bannerUrl}
           />
@@ -149,14 +149,14 @@ export function HeroSection({ movies }: HeroSectionProps) {
       </AnimatePresence>
 
       {/* ── Background Backdrop Layer with Smooth Crossfade ── */}
-      <AnimatePresence initial={false} mode="wait">
+      <AnimatePresence initial={false}>
         <motion.div
           key={currentMovie.id}
           initial={isMobile ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={isMobile ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: isMobile ? 0 : 0.65, ease: 'easeInOut' }}
-          className="absolute inset-0 w-full h-full overflow-hidden z-10"
+          transition={{ duration: isMobile ? 0 : 0.32, ease: [0.23, 1, 0.32, 1] }}
+          className="absolute inset-0 w-full h-full overflow-hidden z-10 will-change-[opacity]"
           style={{
             maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%)',
             WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%)',
@@ -257,8 +257,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
             {/* Primary Watch Button */}
             <Link
               href={watchHref}
-              prefetch={false}
-              className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white hover:bg-white/90 text-black font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_10px_30px_rgba(0,0,0,0.6)] md:hover:scale-[1.03] transition-all cursor-pointer"
+              className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white hover:bg-white/90 text-black font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_10px_30px_rgba(0,0,0,0.6)] md:hover:scale-[1.02] active:scale-[0.97] transition-[transform,background-color] duration-150 ease-[var(--ease-out-ui)] cursor-pointer"
             >
               <Play size={16} fill="black" />
               <span>Play Now</span>
@@ -268,7 +267,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
             <button
               type="button"
               onClick={toggleInlineTrailer}
-              className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.12] text-white font-medium text-xs sm:text-sm flex items-center gap-2 backdrop-blur-md transition-all cursor-pointer"
+              className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.12] text-white font-medium text-xs sm:text-sm flex items-center gap-2 backdrop-blur-md active:scale-[0.97] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out-ui)] cursor-pointer"
             >
               {isLoadingTrailer ? (
                 <Loader2 size={15} className="animate-spin text-sage-400" />
@@ -285,7 +284,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
               type="button"
               aria-label={inWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
               onClick={() => setInWatchlist((prev) => !prev)}
-              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-10 h-10 rounded-full border flex items-center justify-center active:scale-[0.95] transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out-ui)] cursor-pointer ${
                 inWatchlist
                   ? 'bg-sage-600/30 border-sage-500/50 text-sage-300'
                   : 'bg-white/[0.08] hover:bg-white/[0.15] border-white/[0.12] text-white/80 hover:text-white'
@@ -297,8 +296,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
             {/* Details Link */}
             <Link
               href={detailsHref}
-              prefetch={false}
-              className="px-4 py-2.5 text-xs font-medium text-white/55 hover:text-white transition-colors"
+              className="px-4 py-2.5 text-xs font-medium text-white/55 hover:text-white transition-colors duration-150"
             >
               Details
             </Link>
@@ -316,7 +314,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
                   key={m.id}
                   type="button"
                   onClick={() => goToSlide(idx)}
-                  className={`relative w-24 md:w-28 aspect-[16/9] rounded-xl overflow-hidden border transition-all duration-300 cursor-pointer ${
+                  className={`relative w-24 md:w-28 aspect-[16/9] rounded-xl overflow-hidden border transition-[transform,opacity,border-color] duration-200 ease-[var(--ease-out-ui)] active:scale-[0.97] cursor-pointer ${
                     isActive
                       ? 'border-sage-400 ring-2 ring-sage-500/40 opacity-100 scale-[1.03]'
                       : 'border-white/[0.08] opacity-50 hover:opacity-85 hover:border-white/20'
@@ -351,7 +349,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
                   type="button"
                   aria-label={`Go to slide ${i + 1}`}
                   onClick={() => goToSlide(i)}
-                  className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`h-1 rounded-full transition-[width,background-color] duration-200 ease-[var(--ease-out-ui)] cursor-pointer ${
                     i === currentIndex
                       ? 'w-6 bg-sage-400 shadow-[0_0_10px_rgba(132,169,140,0.6)]'
                       : 'w-1.5 bg-white/25 hover:bg-white/50'
@@ -366,7 +364,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
                 type="button"
                 aria-label="Previous slide"
                 onClick={prevSlide}
-                className="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-white/80 hover:text-white active:scale-[0.94] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out-ui)] cursor-pointer"
               >
                 <ChevronLeft size={15} />
               </button>
@@ -374,7 +372,7 @@ export function HeroSection({ movies }: HeroSectionProps) {
                 type="button"
                 aria-label="Next slide"
                 onClick={nextSlide}
-                className="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-white/80 hover:text-white active:scale-[0.94] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out-ui)] cursor-pointer"
               >
                 <ChevronRight size={15} />
               </button>

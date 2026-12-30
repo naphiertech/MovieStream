@@ -237,7 +237,7 @@ export default function WatchPage() {
         </p>
         <button 
           onClick={() => window.location.reload()}
-          className="px-10 py-4 bg-white text-black font-black text-[12px] uppercase tracking-[2px] rounded-2xl hover:bg-sage-600 hover:text-white hover:shadow-[0_0_20px_rgba(132, 169, 140,0.3)] transition-all"
+          className="px-10 py-4 bg-white text-black font-black text-[12px] uppercase tracking-[2px] rounded-2xl hover:bg-sage-600 hover:text-white hover:shadow-[0_0_20px_rgba(132,169,140,0.3)] transition-[color,background-color,box-shadow,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97]"
         >
           Re-initialize Signal
         </button>
@@ -249,29 +249,33 @@ export default function WatchPage() {
 
   return (
     <div className="min-h-screen bg-[#060606] flex flex-col relative overflow-x-hidden">
-      
-      {/* Cinematic Header Overlay */}
-      <div className="absolute top-0 left-0 right-0 z-30 pointer-events-none">
-        <div className="bg-gradient-to-b from-black/80 to-transparent pt-6 pb-16 px-6 md:px-14">
-          <div className="container mx-auto flex items-center pointer-events-auto">
-            <Link 
-              href={`/movie/${movie.id}`} 
-              onClick={() => {
-                if (typeof window !== 'undefined' && (document.fullscreenElement || (document as any).webkitFullscreenElement)) {
-                  unlockOrientation();
-                }
-              }}
-              className="group flex items-center gap-3 bg-black/60 md:backdrop-blur-3xl border border-white/10 px-5 py-2.5 rounded-2xl text-white/70 hover:text-white hover:border-sage-600/40 transition-all duration-300 shadow-lg"
-            >
-              <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-              <span className="text-[11px] font-black uppercase tracking-[2px]">Exit</span>
-            </Link>
-          </div>
-        </div>
-      </div>
+      {/* Full-Viewport Theater Wrapper: Dedicated Slim Bar Above Player (Zero Iframe Overlap) */}
+      <div className="w-full h-[100dvh] flex flex-col bg-black relative z-20">
+        <header className="h-12 shrink-0 bg-[#060606] border-b border-white/[0.06] px-4 md:px-8 flex items-center justify-between gap-4 z-30">
+          <Link 
+            href={`/movie/${movie.id}`} 
+            onClick={() => {
+              if (typeof window !== 'undefined' && (document.fullscreenElement || (document as any).webkitFullscreenElement)) {
+                unlockOrientation();
+              }
+            }}
+            className="group inline-flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 hover:border-sage-500/40 px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97]"
+          >
+            <ArrowLeft size={15} className="md:group-hover:-translate-x-0.5 md:transition-transform md:duration-150 md:ease-[var(--ease-out-ui)]" />
+            <span className="text-[11px] font-black uppercase tracking-[2px]">Exit</span>
+          </Link>
 
-      {/* Video Player - Full Viewport Elite Mode */}
-      <div ref={playerRef} className="w-full h-screen bg-black relative overflow-hidden group z-20">
+          {activeSource && (
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-white/45">
+              <span className="w-1.5 h-1.5 rounded-full bg-sage-400" />
+              <span className="hidden sm:inline">{activeSource.name}</span>
+              <span className="text-sage-400/90">{activeSource.quality}</span>
+            </div>
+          )}
+        </header>
+
+        {/* Video Player */}
+        <div ref={playerRef} className="w-full flex-1 min-h-0 bg-black relative overflow-hidden group">
         {isCustomPlayerActive && playbackData ? (
           <CustomPlayer
             videoUrl={playbackData.videoUrl}
@@ -302,10 +306,11 @@ export default function WatchPage() {
           </div>
         )}
       </div>
+      </div>
 
       {/* Controls & Server Switch */}
       <div className="container mx-auto px-6 py-12 max-w-[1400px] z-20">
-        <div className="bg-white/5 backdrop-blur-3xl rounded-[2.5rem] p-8 md:p-12 border border-white/5 shadow-2xl">
+        <div className="bg-[#0c0c0e]/95 rounded-[2.5rem] p-8 md:p-12 border border-white/5 shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             
             {/* Server Selection */}
@@ -319,15 +324,15 @@ export default function WatchPage() {
                   <button
                     key={source.id}
                     onClick={() => handleSourceSelect(source)}
-                    className={`px-8 py-4 rounded-2xl text-[12px] font-black uppercase tracking-wider transition-all duration-500 relative overflow-hidden group/btn ${
+                    className={`px-8 py-4 rounded-2xl text-[12px] font-black uppercase tracking-wider transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] relative overflow-hidden group/btn cursor-pointer ${
                       activeSource?.id === source.id 
-                        ? 'bg-sage-600 text-white shadow-[0_10px_30px_rgba(132, 169, 140,0.4)] scale-105' 
+                        ? 'bg-sage-600 text-white shadow-[0_10px_30px_rgba(132,169,140,0.4)]' 
                         : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white border border-white/5 hover:border-white/20'
                     }`}
                   >
                     {source.name}
                     {activeSource?.id === source.id && (
-                      <div className="absolute inset-0 bg-white/20 pointer-events-none" />
+                      <div className="absolute inset-0 bg-white/10 pointer-events-none" />
                     )}
                   </button>
                 ))}
@@ -335,9 +340,9 @@ export default function WatchPage() {
                 {/* Subtitle Sync Toggle */}
                 <button
                   onClick={() => setShowSubtitleSync(!showSubtitleSync)}
-                  className={`px-8 py-4 rounded-2xl text-[12px] font-black uppercase tracking-wider transition-all duration-500 relative overflow-hidden group/btn border border-white/5 ${
+                  className={`px-8 py-4 rounded-2xl text-[12px] font-black uppercase tracking-wider transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] relative overflow-hidden group/btn border border-white/5 cursor-pointer ${
                     showSubtitleSync 
-                      ? 'bg-sage-600/20 text-sage-400 border-sage-600/40 shadow-[0_0_15px_rgba(132, 169, 140,0.2)]' 
+                      ? 'bg-sage-600/20 text-sage-400 border-sage-600/40 shadow-[0_0_15px_rgba(132,169,140,0.2)]' 
                       : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -357,9 +362,9 @@ export default function WatchPage() {
                     setAutoPlay(newVal);
                     localStorage.setItem('movieStream_autoPlay', String(newVal));
                   }}
-                  className="flex items-center gap-2 hover:text-white transition-colors"
+                  className="flex items-center gap-2 hover:text-white transition-colors duration-150 cursor-pointer"
                 >
-                  <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-all ${autoPlay ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
+                  <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-colors duration-150 ${autoPlay ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
                     {autoPlay && <span className="text-[9px] font-bold">✓</span>}
                   </div>
                   <span>Autoplay</span>
@@ -412,7 +417,7 @@ export default function WatchPage() {
       {recommendations.length > 0 && (
         <div className="container mx-auto px-6 py-12 max-w-[1400px] z-20">
           <div className="flex items-center gap-3 mb-10">
-            <div className="w-1.5 h-8 bg-sage-600 rounded-full shadow-[0_0_15px_rgba(220,38,38,0.5)]" />
+            <div className="w-1.5 h-8 bg-sage-600 rounded-full shadow-[0_0_15px_rgba(132,169,140,0.45)]" />
             <h2 className="text-2xl font-black text-white uppercase tracking-tight italic">You May Like</h2>
           </div>
           
@@ -431,13 +436,15 @@ export default function WatchPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
             onClick={() => setShowShortcuts(false)}
           >
             <motion.div 
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
               className="bg-[#0b0c10] border border-white/10 p-6 md:p-8 rounded-[2rem] max-w-sm w-full shadow-2xl relative"
               onClick={(e) => e.stopPropagation()}
             >
@@ -471,7 +478,7 @@ export default function WatchPage() {
 
               <button 
                 onClick={() => setShowShortcuts(false)}
-                className="w-full py-3 bg-white text-black hover:bg-sage-600 hover:text-white transition-all font-black text-[11px] uppercase tracking-[2px] rounded-xl"
+                className="w-full py-3 bg-white text-black hover:bg-sage-600 hover:text-white transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] font-black text-[11px] uppercase tracking-[2px] rounded-xl cursor-pointer"
               >
                 Got It
               </button>

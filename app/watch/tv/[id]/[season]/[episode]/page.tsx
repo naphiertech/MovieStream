@@ -333,7 +333,7 @@ export default function TVWatchPage() {
         </p>
         <button 
           onClick={() => window.location.reload()}
-          className="px-10 py-4 bg-white text-black font-black text-[12px] uppercase tracking-[2px] rounded-2xl hover:bg-[#84a98c] hover:text-black hover:shadow-[0_0_20px_rgba(132,169,140,0.3)] transition-all"
+          className="px-10 py-4 bg-white text-black font-black text-[12px] uppercase tracking-[2px] rounded-2xl hover:bg-[#84a98c] hover:text-black hover:shadow-[0_0_20px_rgba(132,169,140,0.3)] transition-[color,background-color,box-shadow,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97]"
         >
           Re-initialize Signal
         </button>
@@ -345,29 +345,34 @@ export default function TVWatchPage() {
 
   return (
     <div className="min-h-screen bg-[#060606] flex flex-col relative overflow-x-hidden">
-      
-      {/* Cinematic Header Overlay */}
-      <div className="absolute top-0 left-0 right-0 z-30 pointer-events-none">
-        <div className="bg-gradient-to-b from-black/80 to-transparent pt-6 pb-16 px-6 md:px-14">
-          <div className="container mx-auto flex items-center pointer-events-auto">
-            <Link 
-              href={`/tv/${id}`} 
-              onClick={() => {
-                if (typeof window !== 'undefined' && (document.fullscreenElement || (document as any).webkitFullscreenElement)) {
-                  unlockOrientation();
-                }
-              }}
-              className="group flex items-center gap-3 bg-black/60 md:backdrop-blur-3xl border border-white/10 px-5 py-2.5 rounded-2xl text-white/70 hover:text-white hover:border-[#84a98c]/40 transition-all duration-300 shadow-lg"
-            >
-              <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-              <span className="text-[11px] font-black uppercase tracking-[2px]">Exit</span>
-            </Link>
-          </div>
-        </div>
-      </div>
+      {/* Full-Viewport Theater Wrapper: Dedicated Slim Bar Above Player (Zero Iframe Overlap) */}
+      <div className="w-full h-[100dvh] flex flex-col bg-black relative z-20">
+        <header className="h-12 shrink-0 bg-[#060606] border-b border-white/[0.06] px-4 md:px-8 flex items-center justify-between gap-4 z-30">
+          <Link 
+            href={`/tv/${id}`} 
+            onClick={() => {
+              if (typeof window !== 'undefined' && (document.fullscreenElement || (document as any).webkitFullscreenElement)) {
+                unlockOrientation();
+              }
+            }}
+            className="group inline-flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 hover:border-[#84a98c]/40 px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97]"
+          >
+            <ArrowLeft size={15} className="md:group-hover:-translate-x-0.5 md:transition-transform md:duration-150 md:ease-[var(--ease-out-ui)]" />
+            <span className="text-[11px] font-black uppercase tracking-[2px]">Exit</span>
+          </Link>
 
-      {/* Video Player - Full Viewport Elite Mode */}
-      <div ref={playerRef} className="w-full h-screen bg-black relative overflow-hidden group z-20">
+          <div className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[1.5px] text-white/50">
+            <span className="px-2 py-0.5 rounded-md bg-sage-600/20 border border-sage-500/30 text-sage-300">
+              S{season} · E{episode}
+            </span>
+            {activeSource && (
+              <span className="hidden sm:inline text-white/40">{activeSource.name}</span>
+            )}
+          </div>
+        </header>
+
+        {/* Video Player */}
+        <div ref={playerRef} className="w-full flex-1 min-h-0 bg-black relative overflow-hidden group">
         {isCustomPlayerActive && playbackData ? (
           <div className="relative w-full h-full">
             <CustomPlayer
@@ -404,9 +409,10 @@ export default function TVWatchPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                   className="absolute inset-0 bg-[#060606]/90 backdrop-blur-xl flex flex-col items-center justify-center z-40"
                 >
-                  <div className="bg-white/5 border border-white/10 backdrop-blur-3xl rounded-[2rem] p-8 max-w-sm w-[90%] mx-auto text-center flex flex-col items-center shadow-2xl">
+                  <div className="bg-[#0c0c0e]/95 border border-white/10 rounded-[2rem] p-8 max-w-sm w-[90%] mx-auto text-center flex flex-col items-center shadow-2xl">
                     <div className="relative w-20 h-20 flex items-center justify-center mb-6">
                       <div className="w-20 h-20 rounded-full border-2 border-sage-500/20 animate-ping absolute" />
                       <div className="w-16 h-16 rounded-full bg-sage-500/10 border border-sage-500/20 flex items-center justify-center text-sage-400 font-black text-2xl">
@@ -420,7 +426,7 @@ export default function TVWatchPage() {
                     <div className="flex gap-4 w-full">
                       <button 
                         onClick={() => setCountdown(null)}
-                        className="flex-1 py-3 bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10 font-black text-[10px] uppercase tracking-[2px] rounded-xl transition-all"
+                        className="flex-1 py-3 bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10 font-black text-[10px] uppercase tracking-[2px] rounded-xl transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -429,7 +435,7 @@ export default function TVWatchPage() {
                           setCountdown(null);
                           handleNext();
                         }}
-                        className="flex-1 py-3 bg-sage-600 text-white font-black text-[10px] uppercase tracking-[2px] rounded-xl hover:bg-sage-500 transition-all shadow-[0_10px_25px_rgba(132, 169, 140,0.3)]"
+                        className="flex-1 py-3 bg-sage-600 text-white font-black text-[10px] uppercase tracking-[2px] rounded-xl hover:bg-sage-500 transition-[background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] shadow-[0_10px_25px_rgba(132,169,140,0.3)] cursor-pointer"
                       >
                         Play Now
                       </button>
@@ -447,10 +453,11 @@ export default function TVWatchPage() {
           </div>
         )}
       </div>
+      </div>
 
       {/* Main Details Panel */}
       <div className="container mx-auto px-6 py-12 max-w-[1400px] z-20">
-        <div className="bg-white/5 backdrop-blur-3xl rounded-[2.5rem] p-8 md:p-12 border border-white/5 shadow-2xl">
+        <div className="bg-[#0c0c0e]/95 rounded-[2.5rem] p-8 md:p-12 border border-white/5 shadow-2xl">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
             <div className="flex flex-col md:flex-row items-center gap-10 w-full">
               <div className="flex flex-col gap-6 flex-grow w-full md:w-auto">
@@ -464,9 +471,9 @@ export default function TVWatchPage() {
                     <button
                       key={source.id}
                       onClick={() => handleSourceSelect(source)}
-                      className={`px-4 md:px-6 py-2.5 md:py-3 rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-wider transition-all duration-300 ${
+                      className={`px-4 md:px-6 py-2.5 md:py-3 rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-wider transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] cursor-pointer ${
                         activeSource?.id === source.id 
-                          ? 'bg-sage-600 text-white shadow-[0_10px_25px_rgba(132, 169, 140,0.3)]' 
+                          ? 'bg-sage-600 text-white shadow-[0_10px_25px_rgba(132,169,140,0.3)]' 
                           : 'bg-white/5 text-white/40 hover:bg-white/10 hover:text-white border border-white/5'
                       }`}
                     >
@@ -477,9 +484,9 @@ export default function TVWatchPage() {
                   {/* Subtitle Sync Toggle */}
                   <button
                     onClick={() => setShowSubtitleSync(!showSubtitleSync)}
-                    className={`px-4 md:px-6 py-2.5 md:py-3 rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 border border-white/5 ${
+                    className={`px-4 md:px-6 py-2.5 md:py-3 rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-wider transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] flex items-center gap-2 border border-white/5 cursor-pointer ${
                       showSubtitleSync 
-                        ? 'bg-sage-600/20 text-sage-400 border-sage-600/40 shadow-[0_0_15px_rgba(132, 169, 140,0.2)]' 
+                        ? 'bg-sage-600/20 text-sage-400 border-sage-600/40 shadow-[0_0_15px_rgba(132,169,140,0.2)]' 
                         : 'bg-white/5 text-white/40 hover:bg-white/10 hover:text-white'
                     }`}
                   >
@@ -497,9 +504,9 @@ export default function TVWatchPage() {
                       setAutoPlay(newVal);
                       localStorage.setItem('movieStream_autoPlay', String(newVal));
                     }}
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="flex items-center gap-2 hover:text-white transition-colors duration-150 cursor-pointer"
                   >
-                    <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-all ${autoPlay ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
+                    <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-colors duration-150 ${autoPlay ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
                       {autoPlay && <span className="text-[9px] font-bold">✓</span>}
                     </div>
                     <span>Autoplay</span>
@@ -512,9 +519,9 @@ export default function TVWatchPage() {
                       setAutoSkipIntro(newVal);
                       localStorage.setItem('movieStream_autoSkipIntro', String(newVal));
                     }}
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="flex items-center gap-2 hover:text-white transition-colors duration-150 cursor-pointer"
                   >
-                    <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-all ${autoSkipIntro ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
+                    <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-colors duration-150 ${autoSkipIntro ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
                       {autoSkipIntro && <span className="text-[9px] font-bold">✓</span>}
                     </div>
                     <span>Auto Skip Intro</span>
@@ -527,9 +534,9 @@ export default function TVWatchPage() {
                       setAutoPlayNext(newVal);
                       localStorage.setItem('movieStream_autoPlayNext', String(newVal));
                     }}
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="flex items-center gap-2 hover:text-white transition-colors duration-150 cursor-pointer"
                   >
-                    <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-all ${autoPlayNext ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
+                    <div className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-colors duration-150 ${autoPlayNext ? 'bg-sage-600 text-white' : 'bg-white/5 border border-white/20'}`}>
                       {autoPlayNext && <span className="text-[9px] font-bold">✓</span>}
                     </div>
                     <span>Auto Next Episode</span>
@@ -538,7 +545,7 @@ export default function TVWatchPage() {
                   {/* Shortcuts dialog toggle */}
                   <button 
                     onClick={() => setShowShortcuts(true)}
-                    className="hover:text-white transition-colors flex items-center gap-1 ml-auto"
+                    className="hover:text-white transition-colors duration-150 flex items-center gap-1 ml-auto cursor-pointer"
                   >
                     <span>⌘ Shortcuts</span>
                   </button>
@@ -549,13 +556,13 @@ export default function TVWatchPage() {
                 {nextEpisode && (
                   <button 
                       onClick={handleNext}
-                      className="flex items-center justify-between gap-4 bg-white/5 border border-white/10 hover:border-sage-600/40 px-6 md:px-8 py-4 rounded-2xl group transition-all w-full sm:w-auto"
+                      className="flex items-center justify-between gap-4 bg-white/5 border border-white/10 hover:border-sage-600/40 px-6 md:px-8 py-4 rounded-2xl group transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.98] w-full sm:w-auto cursor-pointer"
                   >
                       <div className="flex flex-col text-left font-outfit">
                           <span className="text-sage-400 text-[9px] font-black uppercase tracking-[2px]">Up Next</span>
                           <span className="text-white/60 font-bold text-xs md:text-sm tracking-tight line-clamp-1">{nextEpisode.name}</span>
                       </div>
-                      <ChevronRight className="text-sage-400 group-hover:translate-x-1 transition-transform" />
+                      <ChevronRight className="text-sage-400 md:group-hover:translate-x-1 md:transition-transform md:duration-150 md:ease-[var(--ease-out-ui)]" />
                   </button>
                 )}
 
@@ -583,13 +590,15 @@ export default function TVWatchPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
             onClick={() => setShowShortcuts(false)}
           >
             <motion.div 
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
               className="bg-[#0b0c10] border border-white/10 p-6 md:p-8 rounded-[2rem] max-w-sm w-full shadow-2xl relative"
               onClick={(e) => e.stopPropagation()}
             >
@@ -623,7 +632,7 @@ export default function TVWatchPage() {
 
               <button 
                 onClick={() => setShowShortcuts(false)}
-                className="w-full py-3 bg-white text-black hover:bg-[#84a98c] hover:text-black transition-all font-black text-[11px] uppercase tracking-[2px] rounded-xl"
+                className="w-full py-3 bg-white text-black hover:bg-[#84a98c] hover:text-black transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] font-black text-[11px] uppercase tracking-[2px] rounded-xl cursor-pointer"
               >
                 Got It
               </button>

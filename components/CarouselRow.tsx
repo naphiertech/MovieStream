@@ -99,7 +99,7 @@ export function CarouselRow({
               <button
                 type="button"
                 onClick={() => setActiveTab('main')}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] cursor-pointer ${
                   activeTab === 'main'
                     ? 'bg-white/[0.14] text-white font-semibold'
                     : 'text-white/55 hover:text-white'
@@ -110,7 +110,7 @@ export function CarouselRow({
               <button
                 type="button"
                 onClick={() => setActiveTab('alt')}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.97] cursor-pointer ${
                   activeTab === 'alt'
                     ? 'bg-white/[0.14] text-white font-semibold'
                     : 'text-white/55 hover:text-white'
@@ -139,7 +139,7 @@ export function CarouselRow({
           <button
             type="button"
             onClick={() => scroll('left')}
-            className="hidden md:flex absolute left-2 md:left-4 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/85 border border-white/15 items-center justify-center text-white/75 hover:text-white hover:bg-black hover:border-sage-500/40 transition-all duration-200 shadow-xl opacity-0 group-hover/section:opacity-100 focus:opacity-100 cursor-pointer"
+            className="hidden md:flex absolute left-2 md:left-4 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/85 border border-white/15 items-center justify-center text-white/75 hover:text-white hover:bg-black hover:border-sage-500/40 transition-[opacity,background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.94] shadow-xl opacity-0 group-hover/section:opacity-100 focus:opacity-100 cursor-pointer"
             aria-label="Scroll left"
           >
             <ChevronLeft size={18} />
@@ -151,7 +151,7 @@ export function CarouselRow({
           <button
             type="button"
             onClick={() => scroll('right')}
-            className="hidden md:flex absolute right-2 md:right-4 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/85 border border-white/15 items-center justify-center text-white/75 hover:text-white hover:bg-black hover:border-sage-500/40 transition-all duration-200 shadow-xl opacity-0 group-hover/section:opacity-100 focus:opacity-100 cursor-pointer"
+            className="hidden md:flex absolute right-2 md:right-4 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/85 border border-white/15 items-center justify-center text-white/75 hover:text-white hover:bg-black hover:border-sage-500/40 transition-[opacity,background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-ui)] active:scale-[0.94] shadow-xl opacity-0 group-hover/section:opacity-100 focus:opacity-100 cursor-pointer"
             aria-label="Scroll right"
           >
             <ChevronRight size={18} />
